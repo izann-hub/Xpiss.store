@@ -31,34 +31,6 @@
     background-repeat: no-repeat;
   }
 
-  /* =========================================
-     FLOATING MUSIC BUTTON
-     ========================================= */
-  .music-btn {
-    position: fixed;
-    bottom: 105px; 
-    right: 20px;
-    width: 50px; height: 50px;
-    background: rgba(139, 92, 246, 0.8);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    display: flex; justify-content: center; align-items: center;
-    cursor: pointer;
-    z-index: 1001;
-    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.5);
-    transition: all 0.3s ease;
-    color: white; font-size: 20px;
-  }
-  
-  .music-btn:hover { background: rgba(139, 92, 246, 1); transform: scale(1.1); }
-
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-  .music-btn.playing svg { animation: spin 3s linear infinite; }
-  
   /* Sembunyikan iframe YouTube */
   #yt-player {
     position: absolute;
@@ -209,11 +181,7 @@
 </head>
 <body>
 
-<!-- FLOATING MUSIC BUTTON & IFRAME -->
-<div class="music-btn" id="music-btn">
-  <svg id="music-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-</div>
-
+<!-- Iframe YouTube Tersembunyi (Tanpa Tombol) -->
 <iframe id="yt-player" src="https://www.youtube.com/embed/0Gj3baLalmE?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=0Gj3baLalmE" allow="autoplay"></iframe>
 
 <!-- =========================================
@@ -509,7 +477,6 @@
   // LOGIKA MUSIK BACKGROUND (YOUTUBE)
   // =========================================
   let player;
-  let isPlaying = true; // Kita asumsikan playing karena autoplay muted
 
   var tag = document.createElement('script');
   tag.src = "https://www.youtube.com/iframe_api";
@@ -518,57 +485,33 @@
 
   function onYouTubeIframeAPIReady() {
     player = new YT.Player('yt-player', {
-      videoId: '0Gj3baLalmE',
+      videoId: '0Gj3baLalmE', // ID Video
       playerVars: {
         'autoplay': 1,
-        'mute': 1, // Dimulai dengan mute
+        'mute': 1, // Wajib mute di awal agar bisa autoplay
         'controls': 0,
         'loop': 1,
         'playlist': '0Gj3baLalmE'
-      },
-      events: {
-        'onReady': onPlayerReady
       }
     });
   }
 
-  function onPlayerReady(event) {
-    // Set animasi tombol musik agar terlihat berputar
-    document.getElementById('music-btn').classList.add('playing');
-  }
-
-  // Logika Unmute saat layar disentuh/discroll
+  // Trik Auto-Unmute saat layar disentuh/scroll
   let hasInteracted = false;
   
   function unmuteAudio() {
     if (!hasInteracted && player && typeof player.unMute === 'function') {
       player.unMute();
       player.setVolume(100); // Set volume max
-      hasInteracted = true;
+      hasInteracted = true; // Pastikan fungsi ini hanya berjalan sekali
     }
   }
 
-  // Event listener untuk mendeteksi sentuhan/klik/scroll pertama
+  // Mendeteksi sentuhan, klik, atau scroll pertama kali
   document.body.addEventListener('click', unmuteAudio, { once: true });
   document.body.addEventListener('touchstart', unmuteAudio, { once: true });
   document.body.addEventListener('scroll', unmuteAudio, { once: true });
-
-  // Tombol Musik Manual (bisa mute/unmute)
-  document.getElementById('music-btn').addEventListener('click', function(e) {
-    e.stopPropagation(); // Mencegah bentrok dengan event body
-    if (!player) return;
-
-    const btn = this;
-    if (isPlaying) {
-      player.mute();
-      btn.classList.remove('playing');
-    } else {
-      player.unMute();
-      btn.classList.add('playing');
-    }
-    isPlaying = !isPlaying;
-  });
 </script>
 
 </body>
-</html>
+  </html>
