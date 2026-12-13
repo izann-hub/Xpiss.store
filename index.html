@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>✦ XPISLZZ STORE</title>
+<style>
+  /* Import Font Premium */
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #050508;
+    color: #ffffff;
+    overflow-x: hidden;
+    padding-bottom: 100px;
+    position: relative;
+    
+    /* BACKGROUND GAMBAR */
+    background-image: 
+      linear-gradient(rgba(5, 5, 8, 0.6), rgba(5, 5, 8, 0.9)),
+      url('https://i.imgur.com/zYqsftr.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  /* =========================================
+     FLOATING MUSIC BUTTON
+     ========================================= */
+  .music-btn {
+    position: fixed;
+    bottom: 105px; 
+    right: 20px;
+    width: 50px; height: 50px;
+    background: rgba(139, 92, 246, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    cursor: pointer;
+    z-index: 1001;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.5);
+    transition: all 0.3s ease;
+    color: white; font-size: 20px;
+  }
+  
+  .music-btn:hover { background: rgba(139, 92, 246, 1); transform: scale(1.1); }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .music-btn.playing svg { animation: spin 3s linear infinite; }
+  
+  /* Sembunyikan iframe YouTube */
+  #yt-player {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 1px; height: 1px;
+    top: -9999px; left: -9999px;
+  }
+
+  /* =========================================
+     TAB CONTENT
+     ========================================= */
+  .tab-content { display: none; animation: slideUp 0.4s ease; }
+  .tab-content.active { display: block; }
+  
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* =========================================
+     TAB 1: HOME
+     ========================================= */
+  .hero-banner { width: 100%; padding: 0 20px; margin-top: 25px; margin-bottom: 25px; }
+  .hero-banner img { width: 100%; height: auto; display: block; border-radius: 16px; mix-blend-mode: screen; border: 1px solid rgba(255, 255, 255, 0.1); }
+
+  .section-header { padding: 0 20px; margin: 30px 0 15px; display: flex; align-items: center; gap: 8px; }
+  .section-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+  .section-header span { color: #d946ef; font-size: 20px; text-shadow: 0 0 10px rgba(217, 70, 239, 0.5); }
+
+  .best-seller-card {
+    margin: 0 20px 15px;
+    background: linear-gradient(135deg, rgba(76, 29, 149, 0.4) 0%, rgba(15, 15, 20, 0.6) 100%);
+    backdrop-filter: blur(15px); border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 20px; padding: 20px; position: relative; overflow: hidden;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.8);
+  }
+
+  .ribbon {
+    position: absolute; top: 20px; right: -35px;
+    background: linear-gradient(90deg, #d946ef, #a855f7);
+    color: white; font-size: 10px; font-weight: 800; letter-spacing: 1px;
+    padding: 5px 40px; transform: rotate(45deg);
+    box-shadow: 0 2px 10px rgba(217, 70, 239, 0.6);
+  }
+
+  .card-header-icon {
+    width: 55px; height: 55px; border-radius: 14px; background: #000;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; justify-content: center; align-items: center;
+    margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.6); overflow: hidden;
+  }
+  .card-header-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+  .card-title { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 6px; color: #fff; }
+  .card-subtitle { font-size: 13px; color: #d1d5db; margin-bottom: 15px; }
+  .card-price { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 800; color: #e879f9; margin-bottom: 5px; text-shadow: 0 0 15px rgba(232, 121, 249, 0.4); }
+  .card-footer-text { font-size: 11px; color: #a1a1aa; }
+
+  .btn-to-pricelist {
+    margin: 20px; background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px;
+    padding: 20px; text-align: center; color: #fff;
+    font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.3s ease; backdrop-filter: blur(10px);
+  }
+  .btn-to-pricelist:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(168, 85, 247, 0.6); }
+
+  .connect-section {
+    margin: 20px; background: linear-gradient(180deg, rgba(6, 78, 59, 0.4) 0%, rgba(5, 5, 8, 0.6) 100%);
+    backdrop-filter: blur(15px); border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.8);
+  }
+  
+  .connect-title { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: #10b981; margin-bottom: 20px; letter-spacing: 1px; }
+  .connect-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981; }
+
+  .connect-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 15px; border-radius: 16px; margin-bottom: 10px;
+    cursor: pointer; text-decoration: none; transition: transform 0.2s;
+  }
+  .connect-item:active { transform: scale(0.98); }
+  
+  .connect-item.wa { background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.05)); border: 1px solid rgba(16, 185, 129, 0.4); }
+  .connect-item.discord { background: linear-gradient(90deg, rgba(88, 101, 242, 0.2), rgba(88, 101, 242, 0.05)); border: 1px solid rgba(88, 101, 242, 0.4); }
+
+  .connect-left { display: flex; align-items: center; gap: 15px; }
+  .connect-icon { width: 45px; height: 45px; border-radius: 12px; display: flex; justify-content: center; align-items: center; background: #000; overflow: hidden; }
+  .connect-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .connect-info h4 { font-size: 15px; color: #fff; font-weight: 600; margin-bottom: 3px; }
+  .connect-info p { font-size: 11px; color: #d1d5db; }
+  .connect-arrow { color: #fff; font-size: 20px; }
+
+  /* =========================================
+     TAB 2: PRICE LIST
+     ========================================= */
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px; background: rgba(15, 15, 20, 0.6);
+    backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px; margin: 0 20px 12px; cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .menu-item:hover { background: rgba(30, 30, 40, 0.8); border-color: rgba(139, 92, 246, 0.5); transform: translateX(4px); }
+  
+  .menu-left { display: flex; align-items: center; gap: 15px; }
+  .menu-icon { width: 45px; height: 45px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); display: flex; justify-content: center; align-items: center; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.15); }
+  .menu-icon img { width: 100%; height: 100%; object-fit: cover; }
+  
+  .menu-item h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: #f3f4f6; margin-bottom: 4px; }
+  .menu-item p { font-size: 12px; color: #a1a1aa; font-weight: 500; }
+  .menu-item span { color: #8b5cf6; font-size: 24px; font-weight: 300; }
+
+  .detail-page { display: none; }
+  .detail-page.active { display: block; animation: slideUp 0.4s ease; }
+  
+  .back-btn { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin: 20px 20px 15px 20px; backdrop-filter: blur(5px); }
+
+  .pricelist-box { background: rgba(10, 10, 15, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 20px; margin: 0 20px 20px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+  .pricelist-box h2 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: #fff; text-align: center; margin-bottom: 20px; }
+  .price-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; }
+  .price-row:last-child { border-bottom: none; }
+  .price-label { color: #d1d5db; }
+  .price-val { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #fff; }
+  
+  .script-title { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: #d946ef; margin: 20px 0 10px 0; text-transform: uppercase; text-shadow: 0 0 10px rgba(217, 70, 239, 0.3); }
+  .script-title:first-child { margin-top: 0; }
+
+  .payment-box { text-align: center; padding: 15px; background: linear-gradient(90deg, rgba(139, 92, 246, 0.2), rgba(217, 70, 239, 0.2)); backdrop-filter: blur(10px); border: 1px dashed rgba(139, 92, 246, 0.6); border-radius: 16px; font-size: 12px; color: #fff; margin: 0 20px 30px 20px; }
+
+  /* =========================================
+     BOTTOM NAVIGATION
+     ========================================= */
+  .bottom-nav {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    width: 90%; max-width: 380px; height: 65px;
+    background: rgba(15, 15, 20, 0.8); backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 35px;
+    display: flex; justify-content: space-around; align-items: center;
+    z-index: 1000; box-shadow: 0 15px 35px -10px rgba(0,0,0,0.9);
+  }
+
+  .nav-item { display: flex; align-items: center; justify-content: center; gap: 8px; color: #a1a1aa; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.3s; width: 48%; height: 48px; border-radius: 25px; }
+  .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
+  .nav-item.active { color: #fff; background: rgba(139, 92, 246, 0.4); box-shadow: inset 0 0 10px rgba(139, 92, 246, 0.3); }
+</style>
+</head>
+<body>
+
+<!-- FLOATING MUSIC BUTTON & IFRAME -->
+<div class="music-btn" id="music-btn">
+  <svg id="music-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+</div>
+
+<iframe id="yt-player" src="https://www.youtube.com/embed/0Gj3baLalmE?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=0Gj3baLalmE" allow="autoplay"></iframe>
+
+<!-- =========================================
+     TAB 1: HOME
+     ========================================= -->
+<div id="tab-home" class="tab-content active">
+  
+  <div class="hero-banner">
+    <img src="https://i.imgur.com/YV0PY2i.png" alt="XPISS Banner">
+  </div>
+
+  <div class="section-header">
+    <span>✦</span>
+    <h2>Pricelist Paling Best Seller</h2>
+  </div>
+
+  <div class="best-seller-card">
+    <div class="ribbon">BEST SELLER</div>
+    <div class="card-header-icon">
+      <img src="https://i.imgur.com/qxQjYxW.jpeg" alt="TikTok Icon">
+    </div>
+    <div class="card-title">Jasa Suntik TikTok</div>
+    <div class="card-subtitle">50 Followers</div>
+    <div class="card-price">Rp5.000</div>
+    <div class="card-footer-text">Paket paling best seller</div>
+  </div>
+
+  <div class="best-seller-card">
+    <div class="ribbon">BEST SELLER</div>
+    <div class="card-header-icon">
+      <img src="https://i.imgur.com/XVsySGY.jpeg" alt="SBC Icon">
+    </div>
+    <div class="card-title">SBC VIA TF</div>
+    <div class="card-subtitle">300K SBC</div>
+    <div class="card-price">Rp9.000</div>
+    <div class="card-footer-text">Paket paling best seller</div>
+  </div>
+
+  <div class="btn-to-pricelist" onclick="switchTab('price', document.getElementById('nav-price'))">
+    Mau lihat semua harga? Buka tab PRICELIST di bawah.
+  </div>
+
+  <div class="connect-section">
+    <div class="connect-title">
+      <div class="connect-dot"></div>
+      CONNECT WITH xPISLZZ
+    </div>
+
+    <a href="https://chat.whatsapp.com/GqOpx4UziqFIT7hnyJQyND?s=cl&p=a&iam=2" class="connect-item wa" target="_blank">
+      <div class="connect-left">
+        <div class="connect-icon" style="color: #25D366;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="connect-info">
+          <h4>WhatsApp</h4>
+          <p>Gabung komunitas xPislzz STORE</p>
+        </div>
+      </div>
+      <div class="connect-arrow">➔</div>
+    </a>
+
+    <a href="https://discord.gg/bGMMWJFuMu" class="connect-item discord" target="_blank">
+      <div class="connect-left">
+        <div class="connect-icon">
+          <img src="https://i.imgur.com/7fRpopU.jpeg" alt="Discord Logo">
+        </div>
+        <div class="connect-info">
+          <h4>Discord</h4>
+          <p>Join Server xPislzz STORE</p>
+        </div>
+      </div>
+      <div class="connect-arrow">➔</div>
+    </a>
+  </div>
+</div>
+
+<!-- =========================================
+     TAB 2: PRICE LIST
+     ========================================= -->
+<div id="tab-price" class="tab-content">
+  <div id="menu-utama">
+    <div class="section-header" style="margin-top: 25px;">
+      <span>✦</span>
+      <h2>Price List</h2>
+    </div>
+    <p style="padding: 0 20px 15px; font-size: 13px; color: #d1d5db;">Pilih kategori untuk melihat daftar harga lengkap.</p>
+    
+    <div class="menu-item" onclick="openDetail('script')">
+      <div class="menu-left">
+        <div class="menu-icon">
+          <img src="https://i.imgur.com/f2WrCtn.jpeg" alt="Script Icon">
+        </div>
+        <div>
+          <h3>✦ SCRIPT</h3>
+          <p>Pricelist Script</p>
+        </div>
+      </div>
+      <span>›</span>
+    </div>
+    
+    <div class="menu-item" onclick="openDetail('sbc')">
+      <div class="menu-left">
+        <div class="menu-icon">
+          <img src="https://i.imgur.com/XVsySGY.jpeg" alt="SBC Icon">
+        </div>
+        <div>
+          <h3>✦ SBC VIA TF</h3>
+          <p>Pricelist SBC Via TF</p>
+        </div>
+      </div>
+      <span>›</span>
+    </div>
+    
+    <div class="menu-item" onclick="openDetail('tiktok')">
+      <div class="menu-left">
+        <div class="menu-icon">
+          <img src="https://i.imgur.com/qxQjYxW.jpeg" alt="TikTok Icon">
+        </div>
+        <div>
+          <h3>✦ JASA SUNTIK FOLOWER TT</h3>
+          <p>Followers TT</p>
+        </div>
+      </div>
+      <span>›</span>
+    </div>
+    
+    <div class="menu-item" onclick="openDetail('akun')">
+      <div class="menu-left">
+        <div class="menu-icon">
+          <img src="https://i.imgur.com/iN3IneM.jpeg" alt="Akun Icon">
+        </div>
+        <div>
+          <h3>✦ AKUN</h3>
+          <p>Pricelist Akun</p>
+        </div>
+      </div>
+      <span>›</span>
+    </div>
+  </div>
+
+  <!-- DETAIL SCRIPT -->
+  <div id="detail-script" class="detail-page">
+    <button class="back-btn" onclick="backToMenu()">← Kembali</button>
+    <div class="pricelist-box">
+      <h2>PRICELIST SCRIPT</h2>
+      <div class="script-title">✦ FULLY</div>
+      <div class="price-row"><span class="price-label">1 HARI</span><span class="price-val">Rp 4.000</span></div>
+      <div class="price-row"><span class="price-label">7 HARI</span><span class="price-val">Rp 12.000</span></div>
+      <div class="price-row"><span class="price-label">1 BULAN</span><span class="price-val">Rp 25.000</span></div>
+      <div class="price-row"><span class="price-label">LIFETIME</span><span class="price-val">Rp 35.000</span></div>
+      
+      <div class="script-title">✦ MACRO</div>
+      <div class="price-row"><span class="price-label">1 HARI</span><span class="price-val">Rp 5.000</span></div>
+      <div class="price-row"><span class="price-label">3 HARI</span><span class="price-val">Rp 13.000</span></div>
+      <div class="price-row"><span class="price-label">1 BULAN</span><span class="price-val">Rp 25.000</span></div>
+      <div class="price-row"><span class="price-label">LIFETIME</span><span class="price-val">Rp 37.000</span></div>
+
+      <div class="script-title">✦ MACRO AUTO F</div>
+      <div class="price-row"><span class="price-label">1 HARI</span><span class="price-val">Rp 3.000</span></div>
+      <div class="price-row"><span class="price-label">5 HARI</span><span class="price-val">Rp 13.000</span></div>
+      <div class="price-row"><span class="price-label">1 BULAN</span><span class="price-val">Rp 20.000</span></div>
+      <div class="price-row"><span class="price-label">LIFETIME</span><span class="price-val">Rp 30.000</span></div>
+
+      <div class="script-title">✦ MULTI FARM</div>
+      <div class="price-row"><span class="price-label">1 HARI</span><span class="price-val">Rp 5.000</span></div>
+      <div class="price-row"><span class="price-label">5 HARI</span><span class="price-val">Rp 15.000</span></div>
+      <div class="price-row"><span class="price-label">1 BULAN</span><span class="price-val">Rp 25.000</span></div>
+      <div class="price-row"><span class="price-label">LIFETIME</span><span class="price-val">Rp 40.000</span></div>
+
+      <div class="script-title">✦ FPS BOOST</div>
+      <div class="price-row"><span class="price-label">LIFETIME</span><span class="price-val">Rp 15.000</span></div>
+
+      <div class="script-title">✦ SUPORT WAR</div>
+      <div class="price-row"><span class="price-label">1 HARI</span><span class="price-val">Rp 3.000</span></div>
+      <div class="price-row"><span class="price-label">5 HARI</span><span class="price-val">Rp 13.000</span></div>
+      <div class="price-row"><span class="price-label">1 BULAN</span><span class="price-val">Rp 20.000</span></div>
+      <div class="price-row"><span class="price-label">LIFETIME</span><span class="price-val">Rp 28.000</span></div>
+
+      <div class="script-title">✦ FARM CDID</div>
+      <div class="price-row"><span class="price-label">1 HARI</span><span class="price-val">Rp 3.000</span></div>
+      <div class="price-row"><span class="price-label">5 HARI</span><span class="price-val">Rp 13.000</span></div>
+      <div class="price-row"><span class="price-label">1 BULAN</span><span class="price-val">Rp 20.000</span></div>
+      <div class="price-row"><span class="price-label">LIFETIME</span><span class="price-val">Rp 28.000</span></div>
+    </div>
+    <div class="payment-box">PAYMENT : <span>DANA • GOPAY • QRIS</span></div>
+  </div>
+
+  <!-- DETAIL SBC -->
+  <div id="detail-sbc" class="detail-page">
+    <button class="back-btn" onclick="backToMenu()">← Kembali</button>
+    <div class="pricelist-box">
+      <h2>PRICE LIST SBC VIA TF</h2>
+      <div class="price-row"><span class="price-label">100k SBC</span><span class="price-val">Rp 3.000</span></div>
+      <div class="price-row"><span class="price-label">200k SBC</span><span class="price-val">Rp 6.000</span></div>
+      <div class="price-row"><span class="price-label">300k SBC</span><span class="price-val">Rp 9.000</span></div>
+      <div class="price-row"><span class="price-label">400k SBC</span><span class="price-val">Rp 12.000</span></div>
+      <div class="price-row"><span class="price-label">500k SBC</span><span class="price-val">Rp 15.000</span></div>
+      <div class="price-row"><span class="price-label">600k SBC</span><span class="price-val">Rp 18.000</span></div>
+      <div class="price-row"><span class="price-label">700k SBC</span><span class="price-val">Rp 21.000</span></div>
+      <div class="price-row"><span class="price-label">800k SBC</span><span class="price-val">Rp 24.000</span></div>
+      <div class="price-row"><span class="price-label">900k SBC</span><span class="price-val">Rp 27.000</span></div>
+      <div class="price-row"><span class="price-label">1.000k SBC</span><span class="price-val">Rp 30.000</span></div>
+    </div>
+    <div class="payment-box">PAYMENT : <span>DANA • GOPAY • QRIS</span></div>
+  </div>
+
+  <!-- DETAIL TIKTOK -->
+  <div id="detail-tiktok" class="detail-page">
+    <button class="back-btn" onclick="backToMenu()">← Kembali</button>
+    <div class="pricelist-box">
+      <h2>FOLLOWERS</h2>
+      <div class="price-row"><span class="price-label">5 Followers</span><span class="price-val">Rp 500</span></div>
+      <div class="price-row"><span class="price-label">10 Followers</span><span class="price-val">Rp 1.000</span></div>
+      <div class="price-row"><span class="price-label">15 Followers</span><span class="price-val">Rp 1.500</span></div>
+      <div class="price-row"><span class="price-label">20 Followers</span><span class="price-val">Rp 2.000</span></div>
+      <div class="price-row"><span class="price-label">25 Followers</span><span class="price-val">Rp 2.500</span></div>
+      <div class="price-row"><span class="price-label">50 Followers</span><span class="price-val">Rp 5.000</span></div>
+      <div class="price-row"><span class="price-label">100 Followers</span><span class="price-val">Rp 10.000</span></div>
+      <div class="price-row"><span class="price-label">150 Followers</span><span class="price-val">Rp 15.000</span></div>
+      <div class="price-row"><span class="price-label">200 Followers</span><span class="price-val">Rp 20.000</span></div>
+      <div class="price-row"><span class="price-label">250 Followers</span><span class="price-val">Rp 25.000</span></div>
+      <div class="price-row"><span class="price-label">300 Followers</span><span class="price-val">Rp 30.000</span></div>
+      <div class="price-row"><span class="price-label">350 Followers</span><span class="price-val">Rp 35.000</span></div>
+      <div class="price-row"><span class="price-label">400 Followers</span><span class="price-val">Rp 40.000</span></div>
+      <div class="price-row"><span class="price-label">450 Followers</span><span class="price-val">Rp 45.000</span></div>
+      <div class="price-row"><span class="price-label">500 Followers</span><span class="price-val">Rp 50.000</span></div>
+      <div class="price-row"><span class="price-label">1.000 Followers</span><span class="price-val">Rp 100.000</span></div>
+    </div>
+    <div class="payment-box">PAYMENT : <span>DANA • GOPAY • QRIS</span></div>
+  </div>
+
+  <!-- DETAIL AKUN -->
+  <div id="detail-akun" class="detail-page">
+    <button class="back-btn" onclick="backToMenu()">← Kembali</button>
+    <div class="pricelist-box">
+      <h2>PRICELIST AKUN</h2>
+      <div class="price-row"><span class="price-label">AKUN POLOSAN VC</span><span class="price-val">Rp 15.000</span></div>
+      <div class="price-row"><span class="price-label">AKUN POLOSAN 20 HARI</span><span class="price-val">Rp 7.000</span></div>
+    </div>
+    <div class="payment-box">PAYMENT : <span>DANA • GOPAY • QRIS</span></div>
+  </div>
+
+</div>
+
+<!-- =========================================
+     BOTTOM NAVIGATION
+     ========================================= -->
+<nav class="bottom-nav">
+  <div class="nav-item active" id="nav-home" onclick="switchTab('home', this)">
+    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <span>HOME</span>
+  </div>
+  <div class="nav-item" id="nav-price" onclick="switchTab('price', this)">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+    <span>PRICELIST</span>
+  </div>
+</nav>
+
+<script>
+  // =========================================
+  // LOGIKA PINDAH TAB (HOME / PRICELIST)
+  // =========================================
+  function switchTab(tabName, element) {
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    
+    document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+    if(element) element.classList.add('active');
+    
+    backToMenu();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // =========================================
+  // LOGIKA BUKA DETAIL PRICELIST (INLINE)
+  // =========================================
+  function openDetail(category) {
+    document.getElementById('menu-utama').style.display = 'none';
+    document.querySelectorAll('.detail-page').forEach(page => page.classList.remove('active'));
+    document.getElementById('detail-' + category).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // =========================================
+  // LOGIKA KEMBALI KE MENU UTAMA
+  // =========================================
+  function backToMenu() {
+    document.querySelectorAll('.detail-page').forEach(page => page.classList.remove('active'));
+    document.getElementById('menu-utama').style.display = 'block';
+  }
+
+  // =========================================
+  // LOGIKA MUSIK BACKGROUND (YOUTUBE)
+  // =========================================
+  let player;
+  let isPlaying = true; // Kita asumsikan playing karena autoplay muted
+
+  var tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  var firstScriptTag = document.getElementsByTagName('script')[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('yt-player', {
+      videoId: '0Gj3baLalmE',
+      playerVars: {
+        'autoplay': 1,
+        'mute': 1, // Dimulai dengan mute
+        'controls': 0,
+        'loop': 1,
+        'playlist': '0Gj3baLalmE'
+      },
+      events: {
+        'onReady': onPlayerReady
+      }
+    });
+  }
+
+  function onPlayerReady(event) {
+    // Set animasi tombol musik agar terlihat berputar
+    document.getElementById('music-btn').classList.add('playing');
+  }
+
+  // Logika Unmute saat layar disentuh/discroll
+  let hasInteracted = false;
+  
+  function unmuteAudio() {
+    if (!hasInteracted && player && typeof player.unMute === 'function') {
+      player.unMute();
+      player.setVolume(100); // Set volume max
+      hasInteracted = true;
+    }
+  }
+
+  // Event listener untuk mendeteksi sentuhan/klik/scroll pertama
+  document.body.addEventListener('click', unmuteAudio, { once: true });
+  document.body.addEventListener('touchstart', unmuteAudio, { once: true });
+  document.body.addEventListener('scroll', unmuteAudio, { once: true });
+
+  // Tombol Musik Manual (bisa mute/unmute)
+  document.getElementById('music-btn').addEventListener('click', function(e) {
+    e.stopPropagation(); // Mencegah bentrok dengan event body
+    if (!player) return;
+
+    const btn = this;
+    if (isPlaying) {
+      player.mute();
+      btn.classList.remove('playing');
+    } else {
+      player.unMute();
+      btn.classList.add('playing');
+    }
+    isPlaying = !isPlaying;
+  });
+</script>
+
+</body>
+</html>
