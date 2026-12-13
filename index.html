@@ -31,15 +31,6 @@
     background-repeat: no-repeat;
   }
 
-  /* Sembunyikan iframe YouTube */
-  #yt-player {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-    width: 1px; height: 1px;
-    top: -9999px; left: -9999px;
-  }
-
   /* =========================================
      TAB CONTENT
      ========================================= */
@@ -180,9 +171,6 @@
 </style>
 </head>
 <body>
-
-<!-- Iframe YouTube Tersembunyi (Tanpa Tombol) -->
-<iframe id="yt-player" src="https://www.youtube.com/embed/0Gj3baLalmE?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=0Gj3baLalmE" allow="autoplay"></iframe>
 
 <!-- =========================================
      TAB 1: HOME
@@ -472,45 +460,6 @@
     document.querySelectorAll('.detail-page').forEach(page => page.classList.remove('active'));
     document.getElementById('menu-utama').style.display = 'block';
   }
-
-  // =========================================
-  // LOGIKA MUSIK BACKGROUND (YOUTUBE)
-  // =========================================
-  let player;
-
-  var tag = document.createElement('script');
-  tag.src = "https://www.youtube.com/iframe_api";
-  var firstScriptTag = document.getElementsByTagName('script')[0];
-  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-  function onYouTubeIframeAPIReady() {
-    player = new YT.Player('yt-player', {
-      videoId: '0Gj3baLalmE', // ID Video
-      playerVars: {
-        'autoplay': 1,
-        'mute': 1, // Wajib mute di awal agar bisa autoplay
-        'controls': 0,
-        'loop': 1,
-        'playlist': '0Gj3baLalmE'
-      }
-    });
-  }
-
-  // Trik Auto-Unmute saat layar disentuh/scroll
-  let hasInteracted = false;
-  
-  function unmuteAudio() {
-    if (!hasInteracted && player && typeof player.unMute === 'function') {
-      player.unMute();
-      player.setVolume(100); // Set volume max
-      hasInteracted = true; // Pastikan fungsi ini hanya berjalan sekali
-    }
-  }
-
-  // Mendeteksi sentuhan, klik, atau scroll pertama kali
-  document.body.addEventListener('click', unmuteAudio, { once: true });
-  document.body.addEventListener('touchstart', unmuteAudio, { once: true });
-  document.body.addEventListener('scroll', unmuteAudio, { once: true });
 </script>
 
 </body>
